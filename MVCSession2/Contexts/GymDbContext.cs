@@ -5,9 +5,9 @@ namespace MVCSession2.Contexts
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer(@"Server=localhost\SQLEXPRESS;Database=GymDB;Trusted_Connection=True; TrustServerCertificate=True;Connect Timeout=30;");
 
         }
 
