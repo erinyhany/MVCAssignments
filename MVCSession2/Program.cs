@@ -1,3 +1,8 @@
+using MVCSession2.Contexts;
+using MVCSession2.Repositories.Class;
+using MVCSession2.Repositories.Interface;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc;
 namespace MVCSession2
 {
     public class Program
@@ -7,7 +12,19 @@ namespace MVCSession2
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(options =>
+            {
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+
+
+            builder.Services.AddDbContext<GymDbContext> (options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });     
 
             var app = builder.Build();
 
