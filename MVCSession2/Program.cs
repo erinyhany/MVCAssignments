@@ -1,14 +1,23 @@
+using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MVCSession2.Contexts;
+using MVCSession2.Profilies;
 using MVCSession2.Repositories.Class;
 using MVCSession2.Repositories.Interface;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Mvc;
+using MVCSession2.Servicies.Class;
+using MVCSession2.Servicies.Interfaces;
+using MVCSession2.ViewModel;
+using MVCSession2.Entities;
+
 namespace MVCSession2
 {
     public class Program
     {
         public static void Main(string[] args)
         {
+            
+
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
@@ -19,6 +28,14 @@ namespace MVCSession2
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfile());
+            });
 
 
             builder.Services.AddDbContext<GymDbContext> (options =>
@@ -27,6 +44,7 @@ namespace MVCSession2
             });     
 
             var app = builder.Build();
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
