@@ -2,6 +2,7 @@
 using MVCSession2.Entities;
 using MVCSession2.Entities.Enums;
 using MVCSession2.ViewModel.Members;
+using MVCSession2.ViewModel.MemberShip;
 using MVCSession2.ViewModel.Trainer;
 
 namespace MVCSession2.Profilies
@@ -12,11 +13,11 @@ namespace MVCSession2.Profilies
     {
         public MappingProfile()
         {
-            CreateMemberMapping();
+            CreateMapping();
             
         }
 
-        private void CreateMemberMapping()
+        private void CreateMapping()
         {
             CreateMap<Member, MemberViewModel>().ForMember(dest => dest.Gender,
                  opt => opt.MapFrom(src => src.Gender.ToString()));
@@ -101,6 +102,11 @@ namespace MVCSession2.Profilies
                     BuildingNumber = src.BuildingNumber,
                     City = src.City
                 }));
+
+            CreateMap < MemberShip, MemberShipViewModel>()
+                .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+                .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()));
 
         }
     }

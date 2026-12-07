@@ -23,7 +23,7 @@ namespace MVCSession2.Servicies.Class
 
         public async Task<IEnumerable<TrainerViewModel>> GetAllTrainersAsync(CancellationToken ct = default)
         {
-            var trainers = await _trainerRepository.GetAllTrainersAsync(ct);
+            var trainers = await _trainerRepository.GetAllAsync(ct);
             return _mapper.Map<IEnumerable<Trainer>, IEnumerable<TrainerViewModel>>(trainers);
         }
 
@@ -82,7 +82,7 @@ namespace MVCSession2.Servicies.Class
 
         public async Task<bool> DeleteTrainerAsync(int id, CancellationToken ct = default)
         {
-            var trainer = await _trainerRepository.FirstOrDefaultAsync(t => t.Id == id,tracking: true, ct);
+            var trainer = await _trainerRepository.FirstOrDefaultAsync(t => t.Id == id,Tracking: true, ct);
             if (trainer is null)
                 return false;
 
