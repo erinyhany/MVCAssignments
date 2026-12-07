@@ -1,0 +1,41 @@
+﻿using MVCSession2.Entities.Enums;
+using System.ComponentModel.DataAnnotations;
+
+namespace MVCSession2.ViewModel.Members
+{
+    public class UpdatedMemberViewModel
+    {
+        public string? Name { get; set; } = default!;
+
+
+        [Required(ErrorMessage = "Email is required")]
+        [StringLength(100, ErrorMessage = "Email must be less than 100 characters")]
+        [EmailAddress(ErrorMessage = "Invalid email format")]
+        [DataType(DataType.EmailAddress)]
+        public string Email { get; set; } = default!;
+
+
+        [Required(ErrorMessage = "Phone number is required")]
+        [StringLength(15, MinimumLength = 10, ErrorMessage = "Phone number must be between 10 and 15 characters")]
+        [RegularExpression(@"^(010|011|012|015)\d{8}$", ErrorMessage = "Invalid phone number format")]
+        [DataType(DataType.PhoneNumber)]
+        public string PhoneNumber { get; set; } = default!;
+
+
+        [Required(ErrorMessage = "Building number is required")]
+        [Range(1, 9999, ErrorMessage = "Invalid building number")]
+        [Display(Name = "Building Number")]
+        public int BuildingNumber { get; set; } = default!;
+
+
+        [Required(ErrorMessage = "Street is required")]
+        [StringLength(150, MinimumLength = 2, ErrorMessage = "Street must be between 2 and 150 characters")]
+        public string Street { get; set; } = default!;
+
+
+        [Required(ErrorMessage = "City is required")]
+        [StringLength(150, MinimumLength = 2, ErrorMessage = "City must be between 2 and 150 characters")]
+        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can only contain letters and spaces")]
+        public string City { get; set; } = default!;
+    }
+}

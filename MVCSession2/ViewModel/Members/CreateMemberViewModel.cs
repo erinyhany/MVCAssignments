@@ -1,7 +1,7 @@
 ﻿using MVCSession2.Entities.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace MVCSession2.ViewModel
+namespace MVCSession2.ViewModel.Members
 {
     public class CreateMemberViewModel
     {

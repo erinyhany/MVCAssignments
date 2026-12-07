@@ -2,7 +2,7 @@
 using MVCSession2.Entities;
 using MVCSession2.Repositories.Interface;
 using MVCSession2.Servicies.Interfaces;
-using MVCSession2.ViewModel;
+using MVCSession2.ViewModel.Members;
 
 namespace MVCSession2.Servicies.Class
 {
@@ -10,10 +10,12 @@ namespace MVCSession2.Servicies.Class
     {
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;
-        public MemberService(IMemberRepository memberRepository, IMapper mapper)
+        private readonly IMemberShipRepository _memberShipRepository;
+        public MemberService(IMemberRepository memberRepository, IMapper mapper, IMemberShipRepository memberShipRepository)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
+            _memberShipRepository = memberShipRepository;
         }
 
 
@@ -75,6 +77,54 @@ namespace MVCSession2.Servicies.Class
 
             var member = _mapper.Map<Member>(model);
             var rowsAffected = await _memberRepository.AddAsync(member, ct);
+            return rowsAffected > 0;
+        }
+
+        public async Task<UpdatedMemberViewModel?> GetMemberToUpdateAsync(int id, CancellationToken ct)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, ct: ct); //C# considers ct the second parameter, which is bool Tracking.But ct is a CancellationToken, not a bool  && // First ct = Parameter name in the called method.
+                                                                                                                                                                                                            // Second ct = Variable name in your current method.
+            return member is null ? null : _mapper.Map<UpdatedMemberViewModel>(member);
+        }
+
+        public async Task<bool> UpdateMemberDetailAsync(int id, UpdatedMemberViewModel model, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id,Tracking:true, ct);
+            if(member is null)
+                return false;
+
+            var isPhoneNumberExists = await _memberRepository.AnyAsync(m => m.PhoneNumber == model.PhoneNumber&& m.Id != id, ct);
+            if (isPhoneNumberExists)
+                return false;
+
+            var isEmailExists = await _memberRepository.AnyAsync(m => m.Email == model.Email&& m.Id != id, ct);
+            if (isEmailExists)
+                return false;
+
+            _mapper.Map<UpdatedMemberViewModel, Member>(model, member);  //Map the UpdatedMemberViewModel data to the existing member entity [Tracked entity]
+            return await _memberRepository.UpdateAsync( ct) > 0;
+            
+
+
+
+            //_mapper.Map<Member>(model);  --> Create a new member object and map the UpdatedMemberViewModel data inside it
+            //if i used this line, it will appear data missing because the mapper will create a new member object and map the UpdatedMemberViewModel data inside it,
+            //but it will not have the Id of the member we want to update, so it will create a new member instead of updating the existing one.
+
+        }
+
+        public async Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, Tracking: true, ct);
+            if (member is null)
+                return false;
+
+            //Check if the member has any active memberships or not. If the member has any active memberships, we cannot delete the member.
+            var hasActiveMemberships = await _memberShipRepository.AnyAsync(ms => ms.MemberId == id && ms.EndDate > DateTime.Now, ct);
+            if (hasActiveMemberships)
+                return false;
+
+            var rowsAffected = await _memberRepository.DeleteAsync(member, ct);
             return rowsAffected > 0;
         }
     }

@@ -12,7 +12,7 @@ namespace MVCSession2.Repositories.Class
         private readonly GymDbContext _dbContext;
         public MemberRepository(GymDbContext dbContext)
         {
-            this._dbContext = dbContext;
+            _dbContext = dbContext;
         }
 
         public async Task<int> AddAsync(Member member, CancellationToken ct = default)
@@ -38,6 +38,45 @@ namespace MVCSession2.Repositories.Class
                                                                         .OrderBy(Mb => Mb.StartDate)
                                                                         .Take(1))
                                                           .ThenInclude(Mb => Mb.Plan).FirstOrDefaultAsync(m => m.Id == id, ct);
+
+        }
+
+
+        public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool Tracking = false, CancellationToken ct = default)
+        {
+            return await (Tracking ? _dbContext.Members.FirstOrDefaultAsync(predicate, ct):_dbContext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct));
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+
+                return await _dbContext.SaveChangesAsync(ct);
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
+
+        }
+
+        public async Task<int> DeleteAsync(Member member, CancellationToken ct = default)
+        {
+            
+            try
+            {
+                _dbContext.Members.Remove(member);
+                return await _dbContext.SaveChangesAsync(ct);
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
 
         }
     }

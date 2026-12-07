@@ -4,8 +4,8 @@ using MVCSession2.Entities;
 using Microsoft.EntityFrameworkCore;
 using MVCSession2.Repositories.Class;
 using MVCSession2.Repositories.Interface;
-using MVCSession2.ViewModel;
 using MVCSession2.Servicies.Interfaces;
+using MVCSession2.ViewModel.Plans;
 
 
 
@@ -43,7 +43,7 @@ namespace MVCSession2.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
+        [ValidateAntiForgeryToken] //ValidateAntiForgeryToken = Ensures that the request comes from a legitimate form on your website, not a forged request sent from another website to perform actions without the user's permission.
         public async Task<IActionResult> Edit([FromRoute]int id,  UpdatedPlanViewModel UpdatedPlan, CancellationToken ct = default)
         {
             if(!ModelState.IsValid)
@@ -80,10 +80,8 @@ namespace MVCSession2.Controllers
             }
             return RedirectToAction(nameof(Index));
 
-
-
-
-
         }
+
+        
     }
 }
