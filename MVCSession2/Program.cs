@@ -9,12 +9,14 @@ using MVCSession2.Servicies.Class;
 using MVCSession2.Servicies.Interfaces;
 using MVCSession2.ViewModel;
 using MVCSession2.Entities;
+using MVCSession2.DataSeeding;
+using MVCSession2.Extensions;
 
 namespace MVCSession2
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             
 
@@ -31,6 +33,10 @@ namespace MVCSession2
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
 
             builder.Services.AddAutoMapper(config =>
             {
@@ -45,6 +51,9 @@ namespace MVCSession2
 
             var app = builder.Build();
 
+            #region Data Seeding
+            await app.MigrateAndSeedDatabaseAsync();
+            #endregion
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

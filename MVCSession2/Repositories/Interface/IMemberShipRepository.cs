@@ -2,9 +2,10 @@
 using MVCSession2.Entities;
 namespace MVCSession2.Repositories.Interface
 {
-    public interface IMemberShipRepository
+    public interface IMemberShipRepository : IGenericRepository<MemberShip>
     {
-        Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default);
+        Task<IEnumerable<MemberShip>> GetAllMemberShipsWithMemberAndPlanAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default);
+
     }
 
 }

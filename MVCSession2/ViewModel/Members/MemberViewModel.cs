@@ -1,4 +1,4 @@
-﻿namespace MVCSession2.ViewModel
+﻿namespace MVCSession2.ViewModel.Members
 {
     public class MemberViewModel
     {

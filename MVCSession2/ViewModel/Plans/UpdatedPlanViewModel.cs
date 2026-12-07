@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MVCSession2.ViewModel
+namespace MVCSession2.ViewModel.Plans
 {
     public class UpdatedPlanViewModel
     {

@@ -2,9 +2,9 @@
 using MVCSession2.Repositories.Class;
 using MVCSession2.Repositories.Interface;
 using MVCSession2.Servicies.Interfaces;
-using MVCSession2.ViewModel;
 using MVCSession2.Models;
 using System.Runtime.InteropServices;
+using MVCSession2.ViewModel.Plans;
 
 namespace MVCSession2.Servicies.Class
 {

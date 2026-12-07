@@ -1,4 +1,5 @@
-﻿using MVCSession2.ViewModel;
+﻿using MVCSession2.ViewModel.Members;
+using MVCSession2.ViewModel.Plans;
 
 namespace MVCSession2.Servicies.Interfaces
 {
@@ -8,7 +9,7 @@ namespace MVCSession2.Servicies.Interfaces
         Task<UpdatedPlanViewModel> GetPlanToUpdatedViewModel(int id, CancellationToken ct = default);
         Task<bool> UpdatePlanAsync(int id, UpdatedPlanViewModel updatedPlan, CancellationToken ct);
         Task<bool> ToogleActivateState(int id, CancellationToken ct);
-        
+
 
     }
 }
